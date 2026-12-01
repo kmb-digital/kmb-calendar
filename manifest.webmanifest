@@ -1,6 +1,6 @@
 {
   "name": "KMB Calendar 2027",
-  "short_name": "Takwim KMB",
+  "short_name": "Calendar",
   "description": "Kalendar akademik Kolej MARA Banting 2027.",
   "id": "/kmb-calendar/",
   "start_url": "/kmb-calendar/",
@@ -10,25 +10,25 @@
   "theme_color": "#0F2247",
   "icons": [
     {
-      "src": "icon-192.png?v=3",
+      "src": "icon-192.png?v=4",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png?v=3",
+      "src": "icon-192.png?v=4",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-512.png?v=3",
+      "src": "icon-512.png?v=4",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png?v=3",
+      "src": "icon-512.png?v=4",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
