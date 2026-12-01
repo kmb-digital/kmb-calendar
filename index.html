@@ -220,6 +220,11 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
   .ucards{display:flex;flex-direction:column;gap:10px}
   .ucard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 }
+@keyframes slideL{from{opacity:.2;transform:translateX(36px)}}
+@keyframes slideR{from{opacity:.2;transform:translateX(-36px)}}
+.swipe-l .cal,.swipe-l .year{animation:slideL .22s ease-out}
+.swipe-r .cal,.swipe-r .year{animation:slideR .22s ease-out}
+[data-content]{touch-action:pan-y}
 .credit{text-align:center;padding:10px 20px 34px;color:var(--muted);font-size:13px;line-height:1.5}
 .credit img{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 10px}
 .credit b{display:block;color:var(--ink);font-size:14px;font-weight:700}
@@ -1310,6 +1315,30 @@ mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
   });
 
   document.addEventListener('change', function (e) { if (e.target.matches('[data-ckd]') && e.target.value) { S.ck.d = e.target.value; render(); } });
+  /* Swipe left / right to change month (Calendar) or year (Year view) */
+  (function () {
+    var box = $('[data-content]'), x0 = null, y0 = 0, t0 = 0;
+    box.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || !/^(bulan|tahun)$/.test(S.view) || $('[data-layer] .dlg') || e.target.closest('input, textarea, select')) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 800) return;
+      S._swiped = Date.now();
+      var next = dx < 0;
+      S.cursor = S.view === 'tahun' ? new Date(S.cursor.getFullYear() + (next ? 1 : -1), 0, 1) : new Date(S.cursor.getFullYear(), S.cursor.getMonth() + (next ? 1 : -1), 1);
+      S.selDay = null;
+      box.classList.remove('swipe-l', 'swipe-r'); void box.offsetWidth;
+      box.classList.add(next ? 'swipe-l' : 'swipe-r');
+      render();
+    }, { passive: true });
+    // a swipe should not also count as a tap on a day
+    box.addEventListener('click', function (e) { if (S._swiped && Date.now() - S._swiped < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+
   var qt;
   $('[data-q]').addEventListener('input', function (e) {
     clearTimeout(qt);
