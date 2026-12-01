@@ -663,7 +663,8 @@ mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
   function renderChrome() {
     var t = S.data.tetapan;
     $$('[data-nama]').forEach(function (e) { e.textContent = t.nama.replace(/\s*\d{4}$/, '') || 'KMB Calendar'; });
-    $$('[data-sub]').forEach(function (e) { e.textContent = t.subtajuk + ' · ' + t.tahun; });
+    var shownYear = S.cursor ? S.cursor.getFullYear() : t.tahun;   // follows the month or year being viewed
+    $$('[data-sub]').forEach(function (e) { e.textContent = t.subtajuk + ' · ' + shownYear; });
     document.title = t.nama;
 
     $('[data-nav]').innerHTML = VIEWS.concat(isSuper() ? [['pengguna', 'Users & access']] : []).map(function (v) {
