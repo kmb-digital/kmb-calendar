@@ -2,7 +2,7 @@
 
 Every Kolej MARA Banting event, exam, test and deadline for 2027 in one place, with countdowns and a date checker for teachers.
 
-Developed by **Digitalisation in Teaching & Learning Unit** for **Academic Affairs Unit**.
+Developed by **Digitalization in Teaching & Learning Unit** for **Academic Affairs Unit**.
 
 ## How it works
 
