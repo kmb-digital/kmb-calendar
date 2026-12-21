@@ -1012,6 +1012,8 @@ mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
     S.catMap = {}; d.kategori.forEach(function (k) { S.catMap[k.kod] = k; });
     S.weekMap = {}; d.minggu.forEach(function (w) { S.weekMap[w.mula] = w; });
     d.acara.forEach(function (a) { a.aud = guessAud(a); });
+    // Always keep events in date order, so a newly added event slots into place in every view
+    d.acara.sort(function (a, b) { return a.mula < b.mula ? -1 : a.mula > b.mula ? 1 : a.tamat < b.tamat ? -1 : a.tamat > b.tamat ? 1 : a.tajuk.localeCompare(b.tajuk); });
   }
 
   /* ═════════════ NEW: teacher features ═════════════ */
